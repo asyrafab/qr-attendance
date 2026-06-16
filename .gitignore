@@ -1,0 +1,19 @@
+# MySQL data directory (Laragon/local DB files)
+mysql-8.4/
+
+# Generated QR code images
+assets/qrcodes/*.png
+assets/qrcodes/*.jpg
+assets/qrcodes/*.svg
+
+# Installation lock file
+.installed
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+.claude/

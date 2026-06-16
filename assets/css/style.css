@@ -1,0 +1,200 @@
+/* MBSP QR Attendance System — Custom Styles */
+
+:root {
+    --mbsp-blue:       #003580;
+    --mbsp-blue-dark:  #002060;
+    --mbsp-gold:       #c8a400;
+    --mbsp-light:      #f0f4f8;
+}
+
+/* ---- Global ---- */
+body {
+    background-color: var(--mbsp-light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Bootstrap colour override */
+.bg-mbsp-blue  { background-color: var(--mbsp-blue) !important; }
+.text-mbsp-blue{ color: var(--mbsp-blue) !important; }
+
+/* ---- Public pages (participant flow) ---- */
+.public-wrapper {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.public-logo {
+    display: block;
+    margin: 1.5rem auto 0.5rem;
+    max-width: 180px;
+}
+
+.public-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.10);
+    padding: 1.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.user-type-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 1rem;
+    border-radius: 10px;
+    width: 100%;
+    margin-bottom: 0.75rem;
+    border: 2px solid transparent;
+    transition: transform .15s, box-shadow .15s;
+}
+
+.user-type-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(0,0,0,.15);
+}
+
+.btn-internal {
+    background-color: var(--mbsp-blue);
+    color: #fff;
+}
+
+.btn-external {
+    background-color: var(--mbsp-gold);
+    color: #1a1a1a;
+}
+
+.session-badge {
+    background: var(--mbsp-blue);
+    color: #fff;
+    border-radius: 8px;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 0.5rem;
+}
+
+.confirm-detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid #eee;
+    font-size: 0.95rem;
+}
+
+.confirm-detail-row:last-child { border-bottom: none; }
+.confirm-detail-label { color: #666; font-weight: 500; }
+
+/* ---- Admin pages ---- */
+.stats-card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 1px 8px rgba(0,0,0,.08);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.stats-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.stats-icon-blue   { background: #dce8ff; color: var(--mbsp-blue); }
+.stats-icon-green  { background: #d4edda; color: #198754; }
+.stats-icon-orange { background: #fff3cd; color: #fd7e14; }
+.stats-icon-red    { background: #f8d7da; color: #dc3545; }
+
+.stats-value { font-size: 1.8rem; font-weight: 700; line-height: 1; }
+.stats-label { font-size: 0.85rem; color: #666; }
+
+.qr-display-box {
+    background: #fff;
+    border: 2px solid #dee2e6;
+    border-radius: 10px;
+    padding: 1.5rem;
+    display: inline-block;
+    text-align: center;
+}
+
+/* ---- Tables ---- */
+.table-mbsp thead {
+    background-color: var(--mbsp-blue);
+    color: #fff;
+}
+
+/* ---- Alerts & badges ---- */
+.badge-internal  { background-color: var(--mbsp-blue); }
+.badge-external  { background-color: #6c757d; }
+.badge-present   { background-color: #198754; }
+.badge-pending   { background-color: #ffc107; color: #000; }
+.badge-submitted { background-color: #0d6efd; }
+.badge-not-req   { background-color: #adb5bd; }
+
+/* ---- Assessment rating widget ---- */
+.rating-option { cursor: pointer; }
+.rating-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--mbsp-blue);
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--mbsp-blue);
+    transition: background .15s, color .15s;
+    user-select: none;
+}
+.rating-btn:hover { background: #e8f0fe; }
+.rating-btn.active {
+    background: var(--mbsp-blue);
+    color: #fff;
+}
+
+/* ---- Button size helper ---- */
+.btn-xs {
+    padding: .2rem .45rem;
+    font-size: .75rem;
+    line-height: 1.4;
+    border-radius: .2rem;
+}
+
+/* ---- Footer ---- */
+.footer-bar {
+    border-top: 1px solid #dee2e6;
+    background: #fff;
+}
+
+/* ---- Form helpers ---- */
+.form-label { font-weight: 500; }
+
+/* ---- Responsive tweaks ---- */
+@media (max-width: 576px) {
+    .public-card { padding: 1.25rem; }
+    .stats-card  { flex-direction: column; text-align: center; }
+}
+
+/* ---- Print styles (admin pages that support window.print()) ---- */
+@media print {
+    .navbar, .footer-bar, .btn, .alert-dismissible .btn-close,
+    [onclick], form:not(.print-include) { display: none !important; }
+    .card         { border: none !important; box-shadow: none !important; }
+    .card-header  { background: #fff !important; }
+    body          { background: #fff !important; }
+    .container-fluid { padding: 0 !important; }
+    a[href]::after    { content: none !important; }
+}

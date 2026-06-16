@@ -1,0 +1,7 @@
+Options -Indexes
+
+# Block PHP execution inside the QR codes folder
+<FilesMatch "\.php$">
+    Order deny,allow
+    Deny from all
+</FilesMatch>
